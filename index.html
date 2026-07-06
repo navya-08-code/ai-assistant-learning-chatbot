@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="violet" data-font-size="medium">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduMind AI - Premium AI Learning Assistant</title>
+
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Highlight.js Syntax Theme -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+
+  <!-- CDNs for External Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.0.5/dist/tesseract.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+
+<body>
+
+  <div class="app-container">
+    <!-- ==========================================
+         SIDEBAR NAVIGATION
+         ========================================== -->
+    <aside class="sidebar" id="app-sidebar">
+      <div class="sidebar-header">
+        <div class="logo-icon">
+          <i class="fas fa-brain"></i>
+        </div>
+        <span class="logo-text">EduMind AI</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a class="nav-item active" data-view="dashboard">
+          <i class="fas fa-th-large"></i>
+          <span class="nav-text">Dashboard</span>
+        </a>
+        <a class="nav-item" data-view="chat">
+          <i class="fas fa-comments"></i>
+          <span class="nav-text">AI Chat</span>
+        </a>
+        <a class="nav-item" data-view="pdf-chat">
+          <i class="fas fa-file-pdf"></i>
+          <span class="nav-text">PDF Chat</span>
+        </a>
+        <a class="nav-item" data-view="image-ai">
+          <i class="fas fa-image"></i>
+          <span class="nav-text">Image AI</span>
+        </a>
+        <a class="nav-item" data-view="ocr">
+          <i class="fas fa-expand"></i>
+          <span class="nav-text">OCR</span>
+        </a>
+        <a class="nav-item" data-view="quiz">
+          <i class="fas fa-lightbulb"></i>
+          <span class="nav-text">Quiz</span>
+        </a>
+        <a class="nav-item" data-view="notes">
+          <i class="fas fa-file-alt"></i>
+          <span class="nav-text">Notes</span>
+        </a>
+        <a class="nav-item" data-view="flashcards">
+          <i class="fas fa-clone"></i>
+          <span class="nav-text">Flashcards</span>
+        </a>
+        <a class="nav-item" data-view="coding">
+          <i class="fas fa-code"></i>
+          <span class="nav-text">Coding</span>
+        </a>
+        <a class="nav-item" data-view="planner">
+          <i class="fas fa-calendar-check"></i>
+          <span class="nav-text">Planner</span>
+        </a>
+        <a class="nav-item" data-view="roadmap">
+          <i class="fas fa-map-signs"></i>
+          <span class="nav-text">Roadmap</span>
+        </a>
+        <a class="nav-item" data-view="interview">
+          <i class="fas fa-user-tie"></i>
+          <span class="nav-text">Interview</span>
+        </a>
+        <a class="nav-item" data-view="resume">
+          <i class="fas fa-id-card"></i>
+          <span class="nav-text">Resume</span>
+        </a>
+        <a class="nav-item" data-view="translator">
+          <i class="fas fa-language"></i>
+          <span class="nav-text">Translator</span>
+        </a>
+        <a class="nav-item" data-view="history">
+          <i class="fas fa-history"></i>
+          <span class="nav-text">History</span>
+        </a>
+        <a class="nav-item" data-view="settings">
+          <i class="fas fa-cog"></i>
+          <span class="nav-text">Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="sidebar-collapse-btn" id="collapse-btn" title="Collapse Menu">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ==========================================
+         MAIN INTERFACE PANEL
+         ========================================== -->
+    <main class="main-content">
+
+      <!-- Shared Header -->
+      <header class="app-header">
+        <div class="header-title-container">
+          <button class="menu-toggle-btn" id="menu-toggle" aria-label="Toggle Menu">
+            <i class="fas fa-bars"></i>
+          </button>
+          <h2 class="header-title" id="current-view-title">Dashboard</h2>
+        </div>
+
+        <div class="header-actions">
+          <div class="streak-badge" title="Learning Streak">
+            <i class="fas fa-fire"></i>
+            <span id="header-streak-count">0</span> Days
+          </div>
+        </div>
+      </header>
+
+      <!-- Views Shell -->
+      <div class="page-container" id="page-container">
+
+        <!-- 1. DASHBOARD VIEW -->
+        <section id="view-dashboard" class="view-section active">
+          <div class="glass-card dashboard-hero animate-fade-in">
+            <div class="hero-message">
+              <h1>Welcome to EduMind AI</h1>
+              <p style="color: var(--text-secondary); margin-top: 8px;">Your advanced client-side tutoring suite. Let's
+                study smarter today.</p>
+            </div>
+          </div>
+
+          <div class="stats-row">
+            <div class="glass-card stat-card interactive animate-fade-in" style="animation-delay: 0.05s;">
+              <div class="stat-icon" style="background: rgba(168, 85, 247, 0.2); color: #c084fc;">
+                <i class="fas fa-comments"></i>
+              </div>
+              <div>
+                <div class="stat-label">AI Chats</div>
+                <div class="stat-value" id="stat-chats-count">0</div>
+              </div>
+            </div>
+            <div class="glass-card stat-card interactive animate-fade-in" style="animation-delay: 0.1s;">
+              <div class="stat-icon" style="background: rgba(16, 185, 129, 0.2); color: #34d399;">
+                <i class="fas fa-file-alt"></i>
+              </div>
+              <div>
+                <div class="stat-label">Saved Notes</div>
+                <div class="stat-value" id="stat-notes-count">0</div>
+              </div>
+            </div>
+            <div class="glass-card stat-card interactive animate-fade-in" style="animation-delay: 0.15s;">
+              <div class="stat-icon" style="background: rgba(59, 130, 246, 0.2); color: #60a5fa;">
+                <i class="fas fa-lightbulb"></i>
+              </div>
+              <div>
+                <div class="stat-label">Quizzes Completed</div>
+                <div class="stat-value" id="stat-quiz-count">0</div>
+              </div>
+            </div>
+            <div class="glass-card stat-card interactive animate-fade-in" style="animation-delay: 0.2s;">
+              <div class="stat-icon" style="background: rgba(249, 115, 22, 0.2); color: #fb923c;">
+                <i class="fas fa-clock"></i>
+              </div>
+              <div>
+                <div class="stat-label">Study Focus Mins</div>
+                <div class="stat-value" id="stat-study-hours">0</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-content-grid">
+            <div class="glass-card animate-fade-in" style="animation-delay: 0.25s;">
+              <div class="card-header">
+                <span class="card-title"><i class="fas fa-chart-line" style="color: var(--accent);"></i> Study Time &
+                  Stats</span>
+              </div>
+              <div style="height: 300px; position: relative;">
+                <canvas id="dashboard-chart-analytics"></canvas>
+              </div>
+            </div>
+
+            <div class="glass-card animate-fade-in"
+              style="animation-delay: 0.3s; display: flex; flex-direction: column; gap: 16px;">
+              <div class="card-header">
+                <span class="card-title"><i class="fas fa-trophy" style="color: #fbbf24;"></i> Achievements</span>
+              </div>
+              <div id="dashboard-achievements"
+                style="display: flex; flex-direction: column; gap: 12px; overflow-y: auto; max-height: 250px;">
+                <!-- Dynamically Rendered Badges -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. AI CHAT VIEW -->
+        <section id="view-chat" class="view-section">
+          <div class="chat-wrapper">
+            <div class="glass-card chat-history-sidebar">
+              <button class="btn btn-primary" id="btn-new-chat" style="width: 100%;">
+                <i class="fas fa-plus"></i> New Chat
+              </button>
+              <div class="history-list" id="chat-history-list">
+                <!-- Dynamically loaded chat items -->
+              </div>
+              <button class="btn btn-secondary" id="btn-clear-chats"
+                style="width: 100%; margin-top: auto; font-size: 0.8rem; padding: 6px 12px;">
+                <i class="fas fa-trash"></i> Clear All
+              </button>
+            </div>
+
+            <div class="glass-card chat-main-container">
+              <div class="chat-messages" id="chat-messages-container">
+                <div class="message-bubble model">
+                  <div class="msg-avatar"><i class="fas fa-robot"></i></div>
+                  <div class="msg-content-wrapper">
+                    <div class="msg-body">
+                      Hello! I am EduMind AI, your expert AI tutor. What concept can I help you understand today?
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="chat-input-area">
+                <div class="chat-input-wrapper">
+                  <textarea class="chat-input-field" id="chat-input-textarea"
+                    placeholder="Ask anything... (Use Shift+Enter for new line)"></textarea>
+                </div>
+                <button class="btn btn-primary" id="btn-chat-send"
+                  style="height: 50px; width: 50px; border-radius: 12px; padding: 0;">
+                  <i class="fas fa-paper-plane"></i>
+                </button>
+              </div>
+
+              <div style="padding: 0 24px 12px;">
+                <div class="suggested-prompts" id="chat-suggestions">
+                  <span class="prompt-tag" data-prompt="Explain quantum physics in simple terms.">Quantum Physics</span>
+                  <span class="prompt-tag" data-prompt="Explain Big O notation with examples.">Big O Notation</span>
+                  <span class="prompt-tag" data-prompt="How do WebSockets work compared to HTTP?">WebSockets vs
+                    HTTP</span>
+                  <span class="prompt-tag" data-prompt="Give me a 5-step roadmap to learn Machine Learning.">AI
+                    Roadmap</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. PDF ASSISTANT VIEW -->
+        <section id="view-pdf-chat" class="view-section">
+          <div class="pdf-assistant-layout">
+            <div class="pdf-meta-box">
+              <div class="glass-card">
+                <div class="card-header">
+                  <span class="card-title"><i class="fas fa-upload" style="color: var(--accent);"></i> Upload
+                    Document</span>
+                </div>
+                <div class="upload-zone" id="pdf-upload-zone">
+                  <i class="fas fa-file-pdf upload-icon"></i>
+                  <span style="font-weight: 500;">Drag & Drop PDF here</span>
+                  <span style="font-size: 0.75rem; color: var(--text-secondary);">or click to browse files</span>
+                  <input type="file" id="pdf-file-input" accept=".pdf" style="display: none;">
+                </div>
+                <div id="pdf-details" style="margin-top: 16px; display: none;">
+                  <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 6px;">
+                    <span id="pdf-filename"
+                      style="font-weight: 600; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; max-width: 180px;">document.pdf</span>
+                    <span id="pdf-pagecount" style="color: var(--text-secondary);">0 pages</span>
+                  </div>
+                  <div style="height: 4px; background: rgba(255,255,255,0.05); border-radius: 2px;">
+                    <div id="pdf-progress-bar"
+                      style="width: 0%; height: 100%; background: var(--accent); border-radius: 2px; transition: width 0.3s;">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="glass-card pdf-quick-actions" id="pdf-actions-box"
+                style="pointer-events: none; opacity: 0.5;">
+                <div class="card-header">
+                  <span class="card-title"><i class="fas fa-magic" style="color: var(--accent);"></i> Instant
+                    Actions</span>
+                </div>
+                <button class="btn btn-secondary" id="btn-pdf-summary"><i class="fas fa-align-left"></i>
+                  Summary</button>
+                <button class="btn btn-secondary" id="btn-pdf-notes"><i class="fas fa-file-alt"></i> Study
+                  Notes</button>
+                <button class="btn btn-secondary" id="btn-pdf-questions"><i class="fas fa-question-circle"></i>
+                  Important Qs</button>
+                <button class="btn btn-secondary" id="btn-pdf-glossary"><i class="fas fa-book"></i> Definitions &
+                  Glossary</button>
+                <button class="btn btn-secondary" id="btn-pdf-quiz"><i class="fas fa-gamepad"></i> Practice
+                  Quiz</button>
+              </div>
+            </div>
+
+            <div class="glass-card chat-main-container">
+              <div class="chat-messages" id="pdf-messages-container">
+                <div class="message-bubble model">
+                  <div class="msg-avatar"><i class="fas fa-file-pdf"></i></div>
+                  <div class="msg-content-wrapper">
+                    <div class="msg-body">
+                      Please upload a PDF document on the left. Once parsed, you can ask questions directly about the
+                      file. EduMind will strictly constrain its responses to your file.
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="chat-input-area">
+                <input type="text" class="chat-input-field" id="pdf-input-field"
+                  placeholder="Ask something about this PDF..." disabled>
+                <button class="btn btn-primary" id="btn-pdf-send"
+                  style="height: 50px; width: 50px; border-radius: 12px; padding: 0;" disabled>
+                  <i class="fas fa-paper-plane"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. IMAGE AI VIEW -->
+        <section id="view-image-ai" class="view-section">
+          <div class="pdf-assistant-layout">
+            <div class="pdf-meta-box">
+              <div class="glass-card">
+                <div class="card-header">
+                  <span class="card-title"><i class="fas fa-image" style="color: var(--accent);"></i> Upload
+                    Visuals</span>
+                </div>
+                <div class="upload-zone" id="img-upload-zone">
+                  <i class="fas fa-image upload-icon"></i>
+                  <span style="font-weight: 500;">Drag & Drop Image here</span>
+                  <span style="font-size: 0.75rem; color: var(--text-secondary);">Supports Diagram, Chart,
+                    Screenshot</span>
+                  <input type="file" id="img-file-input" accept="image/*" style="display: none;">
+                </div>
+                <div id="img-preview-box" style="margin-top: 16px; display: none; text-align: center;">
+                  <img id="img-preview-el"
+                    style="max-width: 100%; max-height: 200px; border-radius: 10px; border: 1px solid var(--border-glass);"
+                    src="" alt="preview">
+                  <button class="btn btn-danger" id="btn-img-remove"
+                    style="margin-top: 10px; font-size: 0.8rem; padding: 4px 10px;"><i class="fas fa-times"></i>
+                    Remove</button>
+                </div>
+              </div>
+
+              <div class="glass-card pdf-quick-actions" id="img-actions-box"
+                style="pointer-events: none; opacity: 0.5;">
+                <div class="card-header">
+                  <span class="card-title"><i class="fas fa-wand-magic-sparkles" style="color: var(--accent);"></i> AI
+                    Prompts</span>
+                </div>
+                <button class="btn btn-secondary" id="btn-img-explain">Explain diagram</button>
+                <button class="btn btn-secondary" id="btn-img-chart">Interpret chart/graph</button>
+                <button class="btn btn-secondary" id="btn-img-solve">Solve math/code problem</button>
+              </div>
+            </div>
+
+            <div class="glass-card chat-main-container">
+              <div class="chat-messages" id="img-messages-container">
+                <div class="message-bubble model">
+                  <div class="msg-avatar"><i class="fas fa-image"></i></div>
+                  <div class="msg-content-wrapper">
+                    <div class="msg-body">
+                      Upload an image, diagram, chart, or screenshot. You can click one of the quick prompts or enter
+                      custom questions to let Gemini Vision explain it.
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="chat-input-area">
+                <input type="text" class="chat-input-field" id="img-input-field"
+                  placeholder="Ask questions about this image..." disabled>
+                <button class="btn btn-primary" id="btn-img-send"
+                  style="height: 50px; width: 50px; border-radius: 12px; padding: 0;" disabled>
+                  <i class="fas fa-paper-plane"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. OCR VIEW -->
+        <section id="view-ocr" class="view-section">
+          <div class="grid-2">
+            <div class="glass-card" style="display: flex; flex-direction: column; gap: 16px;">
+              <div class="card-header">
+                <span class="card-title"><i class="fas fa-expand" style="color: var(--accent);"></i> Image Text
+                  Extraction</span>
+              </div>
+              <div class="upload-zone" id="ocr-upload-zone">
+                <i class="fas fa-file-image upload-icon"></i>
+                <span style="font-weight: 500;">Drop handwritten/typed notes here</span>
+                <input type="file" id="ocr-file-input" accept="image/*" style="display: none;">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Extracted Raw Text</label>
+                <textarea class="form-control" id="ocr-raw-textarea" style="height: 200px;"
+                  placeholder="Tesseract.js output will appear here..."></textarea>
+              </div>
+            </div>
+
+            <div class="glass-card" style="display: flex; flex-direction: column; gap: 16px;">
+              <div class="card-header">
+                <span class="card-title"><i class="fas fa-magic" style="color: var(--accent);"></i> OCR AI
+                  Assistant</span>
+              </div>
+              <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button class="btn btn-secondary" id="btn-ocr-explain" disabled><i class="fas fa-question-circle"></i>
+                  Explain Text</button>
+                <button class="btn btn-secondary" id="btn-ocr-summarize" disabled><i class="fas fa-compress-alt"></i>
+                  Summarize</button>
+                <button class="btn btn-secondary" id="btn-ocr-notes" disabled><i class="fas fa-file-medical"></i> Save
+                  as Notes</button>
+                <button class="btn btn-secondary" id="btn-ocr-cards" disabled><i class="fas fa-plus-square"></i> Make
+                  Flashcards</button>
+              </div>
+
+              <div class="form-group" style="flex: 1; display: flex; flex-direction: column;">
+                <label class="form-label">AI Output</label>
+                <div class="form-control" id="ocr-ai-output"
+                  style="flex: 1; min-height: 250px; overflow-y: auto; background: rgba(0,0,0,0.25); white-space: pre-wrap;">
+                  Select an action above to analyze the extracted text.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. QUIZ VIEW -->
+        <section id="view-quiz" class="view-section">
+          <div class="glass-card">
+            <div class="card-header">
+              <span class="card-title"><i class="fas fa-lightbulb" style="color: var(--accent);"></i> Quiz
+                Generator</span>
+            </div>
+
+            <div id="quiz-setup-container" class="grid-2">
+              <div style="display: flex; flex-direction: column; gap: 16px;">
+                <div class="form-group">
+                  <label class="form-label">Topic / Subject</label>
+                  <input type="text" class="form-control" id="quiz-topic"
+                    placeholder="e.g. JavaScript Closures, photosynthesis, SQL Joins">
+                </div>
+
+                <div class="grid-2">
+                  <div class="form-group">
+                    <label class="form-label">Difficulty</label>
+                    <select class="form-control" id="quiz-difficulty">
+                      <option value="Easy">Easy</option>
+                      <option value="Medium" selected>Medium</option>
+                      <option value="Hard">Hard</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Question Type</label>
+                    <select class="form-control" id="quiz-type">
+                      <option value="MCQs">Multiple Choice (MCQs)</option>
+                      <option value="True/False">True / False</option>
+                      <option value="Short Answer">Short Answer</option>
+                      <option value="Coding Questions">Coding Questions</option>
+                    </select>
+                  </div>
+                </div>
+
+                <button class="btn btn-primary" id="btn-quiz-generate" style="margin-top: 10px;">
+                  <i class="fas fa-cog"></i> Generate Quiz
+                </button>
+              </div>
+
+              <div
+                style="background: rgba(255,255,255,0.02); padding: 20px; border-radius: 12px; border: 1px solid var(--border-glass); display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                  <h4 style="margin-bottom: 8px;">Recent Quiz Scores</h4>
+                  <ul id="quiz-scores-list"
+                    style="list-style: none; display: flex; flex-direction: column; gap: 8px; max-height: 160px; overflow-y: auto;">
+                    <!-- scores -->
+                    <li style="color: var(--text-secondary); font-size: 0.9rem; text-align: center; margin-top: 20px;">
+                      No quizzes taken yet.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quiz Engine Area -->
+            <div id="quiz-engine-container" style="display: none; flex-direction: column; gap: 20px; margin-top: 20px;">
+              <div
+                style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-glass); padding-bottom: 10px;">
+                <span id="quiz-tracker" style="font-weight: 600;">Question 1 of 5</span>
+                <span id="quiz-timer" style="color: var(--accent); font-weight: 700;"><i class="far fa-clock"></i>
+                  00:00</span>
+              </div>
+
+              <div class="quiz-question-card">
+                <h3 id="quiz-question-text"
+                  style="font-family: var(--font-title); line-height: 1.4; margin-bottom: 16px;">What is the time
+                  complexity of lookup in an unordered_map?</h3>
+                <div id="quiz-options-container">
+                  <!-- options -->
+                </div>
+              </div>
+
+              <div style="display: flex; justify-content: space-between; margin-top: 10px;">
+                <button class="btn btn-secondary" id="btn-quiz-quit"><i class="fas fa-sign-out-alt"></i> Quit</button>
+                <button class="btn btn-primary" id="btn-quiz-next">Submit Answer <i
+                    class="fas fa-chevron-right"></i></button>
+              </div>
+            </div>
+
+            <!-- Quiz Results Panel -->
+            <div id="quiz-results-container"
+              style="display: none; flex-direction: column; align-items: center; justify-content: center; gap: 20px; text-align: center; padding: 40px 20px;">
+              <div
+                style="width: 100px; height: 100px; border-radius: 50%; background: rgba(16, 185, 129, 0.2); border: 2px solid #10b981; display: flex; align-items: center; justify-content: center; font-size: 3rem; color: #10b981;">
+                <i class="fas fa-check"></i>
+              </div>
+              <div>
+                <h2 style="font-family: var(--font-title); font-size: 1.8rem; margin-bottom: 8px;">Quiz Completed!</h2>
+                <p id="quiz-score-summary" style="font-size: 1.25rem; font-weight: 700; color: var(--accent-light);">
+                  Your score: 4/5</p>
+                <p id="quiz-score-feedback" style="color: var(--text-secondary); margin-top: 4px;">Excellent
+                  understanding of the topic!</p>
+              </div>
+              <button class="btn btn-primary" id="btn-quiz-retry"><i class="fas fa-redo"></i> Take Another Quiz</button>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 7. NOTES VIEW -->
+        <section id="view-notes" class="view-section">
+          <div class="grid-2">
+            <div class="glass-card" style="display: flex; flex-direction: column; gap: 16px;">
+              <div class="card-header">
+                <span class="card-title"><i class="fas fa-file-signature" style="color: var(--accent);"></i> Generate
+                  Study Notes</span>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Subject / Topic</label>
+                <input type="text" class="form-control" id="notes-topic"
+                  placeholder="e.g. Krebs cycle, HTTP status codes, French Revolution">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Notes Type</label>
+                <select class="form-control" id="notes-type">
+                  <option value="short">Short Summary Notes</option>
+                  <option value="detailed" selected>Detailed Comprehensive Notes</option>
+                  <option value="exam">Quick Exam Revision Cheatsheet</option>
+                  <option value="onepage">One-Page Summary</option>
+                  <option value="mindmap">ASCII Text Mind Map</option>
+                </select>
+              </div>
+              <button class="btn btn-primary" id="btn-notes-generate"><i class="fas fa-cogs"></i> Generate
+                Notes</button>
+
+              <div style="border-top: 1px solid var(--border-glass); padding-top: 16px;">
+                <h4 style="margin-bottom: 8px;">Saved Notes</h4>
+                <div id="notes-saved-list"
+                  style="display: flex; flex-direction: column; gap: 8px; max-height: 180px; overflow-y: auto;">
+                  <!-- notes items -->
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-card" style="display: flex; flex-direction: column; gap: 16px;">
+              <div class="card-header">
+                <span class="card-title" id="notes-output-title"><i class="fas fa-file-alt"
+                    style="color: var(--accent);"></i> Note Content</span>
+                <div style="display: flex; gap: 8px;">
+                  <button class="btn btn-secondary" id="btn-notes-copy" style="font-size: 0.8rem; padding: 6px 12px;"><i
+                      class="far fa-copy"></i> Copy</button>
+                  <button class="btn btn-secondary" id="btn-notes-pdf" style="font-size: 0.8rem; padding: 6px 12px;"><i
+                      class="fas fa-download"></i> PDF</button>
+                </div>
+              </div>
+              <div class="form-control" id="notes-output-box"
+                style="flex: 1; min-height: 400px; overflow-y: auto; background: rgba(0,0,0,0.25); line-height: 1.6;">
+                Generate or select notes on the left to display content here.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. FLASHCARDS VIEW -->
+        <section id="view-flashcards" class="view-section">
+          <div class="grid-2">
+            <div class="glass-card" style="display: flex; flex-direction: column; gap: 16px;">
+              <div class="card-header">
+                <span class="card-title"><i class="fas fa-plus" style="color: var(--accent);"></i> Generate Deck</span>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Deck Subject</label>
+                <input type="text" class="form-control" id="cards-topic"
+                  placeholder="e.g. Periodic Table, Spanish Verbs, Design Patterns">
+              </div>
+              <button class="btn btn-primary" id="btn-cards-generate"><i class="fas fa-cogs"></i> Generate
+                Flashcards</button>
+
+              <div style="border-top: 1px solid var(--border-glass); padding-top: 16px;">
+                <h4 style="margin-bottom: 8px;">Your Card Decks</h4>
+                <div id="cards-saved-list"
+                  style="display: flex; flex-direction: column; gap: 8px; max-height: 220px; overflow-y: auto;">
+                  <!-- card decks -->
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-card"
+              style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; min-height: 400px;">
+              <div class="flashcards-container" id="cards-engine" style="display: none; width: 100%;">
+                <div class="flashcard-wrapper" id="flashcard-el">
+                  <div class="flashcard-inner">
+                    <div class="flashcard-front">
+                      <div class="flashcard-title" id="flashcard-front-text">Question / Word</div>
+                      <div class="flashcard-hint">Click to flip</div>
+                    </div>
+                    <div class="flashcard-back">
+                      <div class="flashcard-title" id="flashcard-back-text">Answer / Explanation</div>
+                      <div class="flashcard-hint">Click to flip back</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  style="display: flex; gap: 16px; align-items: center; width: 100%; justify-content: space-between;">
+                  <button class="btn btn-secondary" id="btn-card-prev"><i class="fas fa-arrow-left"></i>
+                    Previous</button>
+                  <span id="card-index-tracker" style="font-weight: 600;">1 / 5</span>
+                  <button class="btn btn-secondary" id="btn-card-next">Next <i class="fas fa-arrow-right"></i></button>
+                </div>
+              </div>
+              <div id="cards-empty-state" style="text-align: center; color: var(--text-secondary);">
+                <i class="fas fa-clone" style="font-size: 3rem; color: var(--text-muted); margin-bottom: 12px;"></i>
+                <p>Generate or select a deck to review flashcards.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. STUDY PLANNER VIEW -->
+        <section id="view-planner" class="view-section">
+          <div class="grid-2">
+            <!-- Pomodoro focus -->
+            <div class="glass-card pomodoro-box">
+              <div class="card-header" style="width: 100%;">
+                <span class="card-title"><i class="fas fa-hourglass-half" style="color: var(--accent);"></i> Pomodoro
+                  Focus Timer</span>
+              </div>
+              <div class="pomodoro-display">
+                <span class="pomodoro-timer" id="pom-timer-display">25:00</span>
+                <span class="pomodoro-status" id="pom-timer-status">Focus Session</span>
+                <svg class="pomodoro-progress-svg">
+                  <circle cx="116" cy="116" r="110" id="pom-progress-circle"></circle>
+                </svg>
+              </div>
+              <div style="display: flex; gap: 12px;">
+                <button class="btn btn-primary" id="btn-pom-start"><i class="fas fa-play"></i> Start</button>
+                <button class="btn btn-secondary" id="btn-pom-pause" disabled><i class="fas fa-pause"></i>
+                  Pause</button>
+                <button class="btn btn-secondary" id="btn-pom-reset"><i class="fas fa-redo"></i> Reset</button>
+              </div>
+              <div style="display: flex; gap: 10px; margin-top: 10px;">
+                <button class="btn btn-secondary" style="font-size: 0.8rem; padding: 4px 10px;"
+                  onclick="window.setPomodoroSession(25, 'Focus Session')">25m Work</button>
+                <button class="btn btn-secondary" style="font-size: 0.8rem; padding: 4px 10px;"
+                  onclick="window.setPomodoroSession(5, 'Short Break')">5m Break</button>
+                <button class="btn btn-secondary" style="font-size: 0.8rem; padding: 4px 10px;"
+                  onclick="window.setPomodoroSession(15, 'Long Break')">15m Break</button>
+              </div>
+            </div>
+
+            <!-- Study Schedule Planner -->
+            <div class="glass-card" style="display: flex; flex-direction: column; gap: 16px;">
+              <div class="card-header">
+                <span class="card-title"><i class="fas fa-tasks" style="color: var(--accent);"></i> Daily Goals
+                  Tracker</span>
+              </div>
+
+              <div style="display: flex; gap: 10px;">
+                <input type="text" class="form-control" id="planner-goal-input" placeholder="Add a focus goal...">
+                <button class="btn btn-primary" id="btn-planner-goal-add" style="flex-shrink: 0;"><i
+                    class="fas fa-plus"></i></button>
+              </div>
+
+              <div style="flex: 1; overflow-y: auto; max-height: 280px;">
+                <ul id="planner-goals-list" style="list-style: none; display: flex; flex-direction: column; gap: 10px;">
+                  <!-- Goals rendered here -->
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 10. ROADMAP VIEW -->
+        <section id="view-roadmap" class="view-section">
+          <div class="grid-2" style="grid-template-columns: 320px 1fr;">
+            <div class="glass-card" style="display: flex; flex-direction: column; gap: 16px;">
+              <div class="card-header">
+                <span class="card-title"><i class="fas fa-map-signs" style="color: var(--accent);"></i> Career
+                  Roadmaps</span>
+              </div>
+              <p style="font-size: 0.85rem; color: var(--text-secondary);">Select a preset study path or type a custom
+                career goal to get step-by-step roadmaps from Gemini AI.</p>
+
+              <div class="form-group">
+                <label class="form-label">Subject Paths</label>
+                <select class="form-control" id="roadmap-preset">
+                  <option value="frontend">Frontend Development</option>
+                  <option value="backend">Backend Development</option>
+                  <option value="ai">AI Engineering</option>
+                  <option value="ml">Machine Learning</option>
+                  <option value="cybersecurity">Cybersecurity Analyst</option>
+                  <option value="cloud">Cloud Architecture</option>
+                  <option value="datascience">Data Science</option>
+                  <option value="custom">-- Custom Roadmap --</option>
+                </select>
+              </div>
+
+              <div class="form-group" id="roadmap-custom-group" style="display: none;">
+                <label class="form-label">Custom Goal</label>
+                <input type="text" class="form-control" id="roadmap-custom-input"
+                  placeholder="e.g. Learn Web3 development">
+              </div>
+
+              <button class="btn btn-primary" id="btn-roadmap-generate"><i class="fas fa-map"></i> View Roadmap</button>
+            </div>
+
+            <div class="glass-card" style="display: flex; flex-direction: column; gap: 16px;">
+              <div class="card-header">
+                <span class="card-title" id="roadmap-view-title"><i class="fas fa-code-fork"
+                    style="color: var(--accent);"></i> Roadmap Journey</span>
+                <button class="btn btn-secondary" id="btn-roadmap-export"
+                  style="font-size: 0.8rem; padding: 6px 12px;"><i class="fas fa-download"></i> PDF</button>
+              </div>
+              <div id="roadmap-view-container"
+                style="flex: 1; min-height: 450px; overflow-y: auto; background: rgba(0,0,0,0.25); border-radius: 12px; padding: 24px;">
+                Select or generate a roadmap on the left to begin your journey.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 11. CODING ASSISTANT VIEW -->
+        <section id="view-coding" class="view-section">
+          <div class="grid-2">
+            <div class="glass-card" style="display: flex; flex-direction: column; gap: 16px;">
+              <div class="card-header">
+                <span class="card-title"><i class="fas fa-code" style="color: var(--accent);"></i> Coding Sandbox</span>
+              </div>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label class="form-label">Language</label>
+                  <select class="form-control" id="coding-lang">
+                    <option value="python">Python</option>
+                    <option value="javascript">JavaScript</option>
+                    <option value="java">Java</option>
+                    <option value="cpp">C++</option>
+                    <option value="c">C</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Action</label>
+                  <select class="form-control" id="coding-action">
+                    <option value="explain" selected>Explain Code</option>
+                    <option value="debug">Find Bugs & Fix</option>
+                    <option value="optimize">Optimize Code</option>
+                    <option value="dryrun">Dry Run Walkthrough</option>
+                    <option value="complexity">Time & Space Complexity</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group" style="flex: 1;">
+                <label class="form-label">Write/Paste Code</label>
+                <textarea class="form-control" id="coding-textarea"
+                  style="height: 250px; font-family: var(--font-mono); font-size: 0.85rem;"
+                  placeholder="Paste code here..."></textarea>
+              </div>
+              <button class="btn btn-primary" id="btn-coding-submit"><i class="fas fa-magic"></i> Analyze Code</button>
+            </div>
+
+            <div class="glass-card" style="display: flex; flex-direction: column; gap: 16px;">
+              <div class="card-header">
+                <span class="card-title"><i class="fas fa-microchip" style="color: var(--accent);"></i> Analysis &
+                  Explanations</span>
+                <button class="btn btn-secondary" id="btn-coding-copy" style="font-size: 0.8rem; padding: 6px 12px;"><i
+                    class="far fa-copy"></i> Copy Output</button>
+              </div>
+
+              <div class="form-control" id="coding-output-box"
+                style="flex: 1; min-height: 400px; overflow-y: auto; background: rgba(0,0,0,0.25); line-height: 1.6;">
+                Select language, action and run the analyzer to evaluate.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 12. INTERVIEW PRACTICE VIEW -->
+        <section id="view-interview" class="view-section">
+          <div class="pdf-assistant-layout">
+            <div class="pdf-meta-box">
+              <div class="glass-card">
+                <div class="card-header">
+                  <span class="card-title"><i class="fas fa-id-badge" style="color: var(--accent);"></i> Setup
+                    Role</span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Position / Job Role</label>
+                  <input type="text" class="form-control" id="interview-role"
+                    placeholder="e.g. Software Engineer, Frontend Engineer">
+                </div>
+                <button class="btn btn-primary" id="btn-interview-start" style="margin-top: 10px;"><i
+                    class="fas fa-play"></i> Start Mock Interview</button>
+              </div>
+
+              <div class="glass-card" id="interview-eval-box" style="display: none;">
+                <div class="card-header">
+                  <span class="card-title"><i class="fas fa-award" style="color: var(--accent);"></i> Performance
+                    Evaluation</span>
+                </div>
+                <button class="btn btn-danger" id="btn-interview-stop" style="width: 100%;"><i class="fas fa-stop"></i>
+                  End & Get Score</button>
+              </div>
+            </div>
+
+            <div class="glass-card chat-main-container">
+              <div class="chat-messages" id="interview-messages-container">
+                <div class="message-bubble model">
+                  <div class="msg-avatar"><i class="fas fa-user-tie"></i></div>
+                  <div class="msg-content-wrapper">
+                    <div class="msg-body">
+                      Enter the position you are interviewing for on the left. The AI Interviewer will conduct a
+                      roleplay, asking behavioral and technical questions, and evaluate your responses!
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="chat-input-area">
+                <input type="text" class="chat-input-field" id="interview-input-field" placeholder="Type your answer..."
+                  disabled>
+                <button class="btn btn-primary" id="btn-interview-send"
+                  style="height: 50px; width: 50px; border-radius: 12px; padding: 0;" disabled>
+                  <i class="fas fa-paper-plane"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 13. RESUME REVIEW VIEW -->
+        <section id="view-resume" class="view-section">
+          <div class="grid-2">
+            <div class="glass-card" style="display: flex; flex-direction: column; gap: 16px;">
+              <div class="card-header">
+                <span class="card-title"><i class="fas fa-file-contract" style="color: var(--accent);"></i> Resume
+                  Inputs</span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Target Job Role</label>
+                <input type="text" class="form-control" id="resume-target"
+                  placeholder="e.g. Junior Web Developer, Data Scientist">
+              </div>
+
+              <div class="form-group" style="flex: 1;">
+                <label class="form-label">Paste Resume Content (Text)</label>
+                <textarea class="form-control" id="resume-textarea" style="height: 250px; font-size: 0.9rem;"
+                  placeholder="Copy and paste the plain text of your resume here..."></textarea>
+              </div>
+
+              <button class="btn btn-primary" id="btn-resume-submit"><i class="fas fa-search"></i> Audit Resume</button>
+            </div>
+
+            <div class="glass-card" style="display: flex; flex-direction: column; gap: 16px;">
+              <div class="card-header">
+                <span class="card-title"><i class="fas fa-poll-h" style="color: var(--accent);"></i> ATS
+                  Recommendations</span>
+              </div>
+
+              <div class="form-control" id="resume-output-box"
+                style="flex: 1; min-height: 400px; overflow-y: auto; background: rgba(0,0,0,0.25); line-height: 1.6;">
+                Paste your resume and click Audit to receive visual scoring and improvement feedback.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 14. TRANSLATOR VIEW -->
+        <section id="view-translator" class="view-section">
+          <div class="grid-2">
+            <div class="glass-card" style="display: flex; flex-direction: column; gap: 16px;">
+              <div class="card-header">
+                <span class="card-title"><i class="fas fa-globe" style="color: var(--accent);"></i> Source Text</span>
+                <select class="form-control" id="trans-lang-src"
+                  style="width: auto; padding: 4px 10px; font-size: 0.85rem;">
+                  <option value="auto" selected>Detect Language</option>
+                  <option value="en">English</option>
+                  <option value="hi">Hindi</option>
+                  <option value="gu">Gujarati</option>
+                  <option value="fr">French</option>
+                  <option value="de">German</option>
+                  <option value="es">Spanish</option>
+                </select>
+              </div>
+              <textarea class="form-control" id="trans-input-text" style="height: 250px; font-size: 1rem;"
+                placeholder="Type here to translate..."></textarea>
+              <button class="btn btn-primary" id="btn-trans-execute"><i class="fas fa-exchange-alt"></i>
+                Translate</button>
+            </div>
+
+            <div class="glass-card" style="display: flex; flex-direction: column; gap: 16px;">
+              <div class="card-header">
+                <span class="card-title"><i class="fas fa-language" style="color: var(--accent);"></i>
+                  Translation</span>
+                <div style="display: flex; gap: 8px; align-items: center;">
+                  <select class="form-control" id="trans-lang-dest"
+                    style="width: auto; padding: 4px 10px; font-size: 0.85rem;">
+                    <option value="hi" selected>Hindi</option>
+                    <option value="gu">Gujarati</option>
+                    <option value="en">English</option>
+                    <option value="fr">French</option>
+                    <option value="de">German</option>
+                    <option value="es">Spanish</option>
+                  </select>
+                  <button class="btn btn-secondary" id="btn-trans-copy" style="font-size: 0.8rem; padding: 4px 10px;"><i
+                      class="far fa-copy"></i></button>
+                </div>
+              </div>
+              <div class="form-control" id="trans-output-box"
+                style="flex: 1; min-height: 250px; background: rgba(0,0,0,0.25); overflow-y: auto; font-size: 1rem; line-height: 1.6; color: var(--text-primary);">
+                Translation output will appear here.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 15. HISTORY VIEW -->
+        <section id="view-history" class="view-section">
+          <div class="glass-card">
+            <div class="card-header">
+              <span class="card-title"><i class="fas fa-history" style="color: var(--accent);"></i> Activity Logs</span>
+              <button class="btn btn-danger" id="btn-history-clear" style="font-size: 0.8rem; padding: 6px 12px;"><i
+                  class="fas fa-trash-alt"></i> Clear Logs</button>
+            </div>
+
+            <div style="overflow-y: auto; max-height: 500px;">
+              <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem;"
+                id="history-table">
+                <thead>
+                  <tr style="border-bottom: 2px solid var(--border-glass); color: var(--text-secondary);">
+                    <th style="padding: 12px;">Activity Type</th>
+                    <th style="padding: 12px;">Description</th>
+                    <th style="padding: 12px;">Date & Time</th>
+                  </tr>
+                </thead>
+                <tbody id="history-table-body">
+                  <!-- activities -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 16. SETTINGS VIEW -->
+        <section id="view-settings" class="view-section">
+          <div class="grid-2">
+            <div class="glass-card" style="display: flex; flex-direction: column; gap: 20px;">
+              <div class="card-header">
+                <span class="card-title"><i class="fas fa-sliders-h" style="color: var(--accent);"></i> General
+                  Configuration</span>
+              </div>
+
+
+
+              <div class="form-group">
+                <label class="form-label">Theme Mode</label>
+                <select class="form-control" id="settings-theme">
+                  <option value="dark">Dark Theme (Glassmorphism)</option>
+                  <option value="light">Light Theme (Clean Glass)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Accent Highlight Color</label>
+                <div class="accent-selector">
+                  <div class="accent-dot active" style="background: #a855f7;" data-color="violet"></div>
+                  <div class="accent-dot" style="background: #10b981;" data-color="emerald"></div>
+                  <div class="accent-dot" style="background: #ec4899;" data-color="pink"></div>
+                  <div class="accent-dot" style="background: #f97316;" data-color="orange"></div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Font Size</label>
+                <select class="form-control" id="settings-font-size">
+                  <option value="small">Small</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="large">Large</option>
+                </select>
+              </div>
+
+              <button class="btn btn-primary" id="btn-save-settings"><i class="fas fa-save"></i> Save Settings</button>
+            </div>
+
+            <div class="glass-card" style="display: flex; flex-direction: column; gap: 20px;">
+              <div class="card-header">
+                <span class="card-title"><i class="fas fa-database" style="color: var(--accent);"></i> Data
+                  Operations</span>
+              </div>
+              <p style="font-size: 0.85rem; color: var(--text-secondary);">Manage local caching or download learning
+                records for preservation.</p>
+
+              <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 10px;">
+                <button class="btn btn-secondary" id="btn-export-profile"><i class="fas fa-file-export"></i> Export All
+                  Study Records (JSON)</button>
+                <button class="btn btn-danger" id="btn-factory-reset"><i class="fas fa-radiation"></i> Wipe All Data
+                  (Factory Reset)</button>
+              </div>
+
+              <div style="border-top: 1px solid var(--border-glass); padding-top: 16px; margin-top: 10px;">
+                <h4 style="margin-bottom: 8px;">About EduMind AI</h4>
+                <p style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.5;">
+                  EduMind AI is a production-quality local assistant powered by the Google Gemini Developer API. It
+                  parses PDFs, performs OCR, runs mock interviews, evaluates resumes, generates revision notes and
+                  roadmaps, tracks study streaks, and runs focus timers, all completely on-device without custom
+                  backends. Created with HTML, CSS, and Vanilla JavaScript ES6 modules.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ==========================================
+       MODALS & DIALOGS
+       ========================================== -->
+  <!-- API Key Modal Prompt (shown when missing) -->
+
+
+  <!-- Main Orchestrator Script -->
+  <script type="module" src="script.js"></script>
+</body>
+
+</html>
